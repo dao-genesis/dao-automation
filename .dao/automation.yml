@@ -24,6 +24,11 @@ automerge:
   merge_method: squash          # squash | merge | rebase
   require_ci_pass: true         # 必须等 PR 的 CI 全绿
   delete_branch_after: true
+  # ignore_checks: 全绿判定时忽略的 check 名（子串匹配、忽略大小写）。
+  # 用于 fork 仓库上游天然红、与 PR 无关的 CI，避免 PR 永久卡住。默认为空=严格全绿。
+  # ignore_checks:
+  #   - Check other linters
+  #   - Prepare dependencies
   # 限速闸门：避免本体侧短时间涌入过多合并而被风控
   rate_limit:
     max_merges_per_hour: 12
